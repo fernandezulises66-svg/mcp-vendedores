@@ -7,10 +7,14 @@
  *
  * Los datos viven en memoria: cada vez que arranca, vuelve al estado de datos.json.
  *
+ * También sirve un PANEL WEB de vendedor (http://localhost:4000/vendedores) sobre los mismos
+ * datos: es el "sitio sin API" que opera el agente de navegador.
+ *
  * Uso: npm run mock   (escucha en http://localhost:4000)
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync } from "node:fs";
+import { manejarPanelWeb } from "./panel-web.js";
 
 const PUERTO = Number(process.env.MOCK_PORT ?? 4000);
 const TOKEN = process.env.MARKETPLACE_TOKEN ?? "token-de-prueba";
@@ -49,6 +53,9 @@ const servidor = createServer(async (req, res) => {
   const metodo = req.method ?? "GET";
   const ruta = url.pathname;
   console.log(`${metodo} ${ruta}${url.search}`);
+
+  // Panel web (login con cookie, no con token)
+  if (await manejarPanelWeb(req, res, url, datos)) return;
 
   // Igual que la API real: sin token válido, 401
   if (req.headers.authorization !== `Bearer ${TOKEN}`) {
@@ -137,4 +144,5 @@ const servidor = createServer(async (req, res) => {
 
 servidor.listen(PUERTO, () => {
   console.log(`Marketplace simulado en http://localhost:${PUERTO} (token: ${TOKEN})`);
+  console.log(`Panel web de vendedor en http://localhost:${PUERTO}/vendedores`);
 });
