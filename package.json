@@ -1,0 +1,32 @@
+{
+  "name": "mcp-vendedores",
+  "version": "0.6.0",
+  "description": "Servidor MCP para vendedores multicanal: un modelo común y un adaptador por fuente (planillas, marketplaces, ERPs)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "mock": "tsx mock/servidor.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/server.js",
+    "probar": "tsx src/probar-cliente.ts",
+    "test": "node --import tsx --test test/sheets-y-comparar.test.ts test/acciones.test.ts test/agente-casos.test.ts test/tiendanube.test.ts",
+    "panel": "tsx src/panel/servidor.ts",
+    "proponer": "tsx src/probar-propuestas.ts",
+    "agente": "tsx src/agente/turno.ts",
+    "eval-agente": "tsx src/agente/eval.ts",
+    "tiendanube-token": "tsx src/tiendanube-token.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@openai/agents": "^0.22.0",
+    "dotenv": "^16.4.5",
+    "google-auth-library": "^11.3.4",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

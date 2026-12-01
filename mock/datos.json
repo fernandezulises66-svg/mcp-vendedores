@@ -1,0 +1,66 @@
+{
+  "_nota": "Datos de ejemplo de una tienda ficticia. Imitan la forma de las respuestas de la API de Mercado Libre.",
+  "vendedor": { "id": 900001, "nickname": "TIENDA_DEMO_ARG", "site_id": "MLA", "permalink": "https://perfil.mercadolibre.com.ar/TIENDA_DEMO_ARG" },
+  "items": [
+    {
+      "id": "MLA1001", "title": "Termo de acero inoxidable 1 L con pico cebador", "seller_custom_field": "TERMO-1L",
+      "price": 38999, "currency_id": "ARS", "available_quantity": 12, "sold_quantity": 143, "status": "active",
+      "condition": "new", "category_id": "MLA1912", "shipping": { "free_shipping": true },
+      "permalink": "https://articulo.mercadolibre.com.ar/MLA-1001-termo-demo",
+      "description": "Termo de acero inoxidable de doble pared, 1 litro. Pico cebador antigoteo. Mantiene el agua caliente 24 horas y fría 24 horas. Colores: negro, verde y rojo. Garantía de 6 meses. Medidas: 31 cm de alto, 9 cm de diámetro."
+    },
+    {
+      "id": "MLA1002", "title": "Mate de calabaza forrado en cuero con bombilla", "seller_custom_field": "MATE-CUERO",
+      "price": 15999, "currency_id": "ARS", "available_quantity": 4, "sold_quantity": 61, "status": "active",
+      "condition": "new", "category_id": "MLA1913", "shipping": { "free_shipping": false },
+      "permalink": "https://articulo.mercadolibre.com.ar/MLA-1002-mate-demo",
+      "description": "Mate de calabaza natural forrado en cuero vacuno, con virola de alpaca. Incluye bombilla de acero inoxidable. Viene curado: hay que curarlo igual con yerba usada 24 horas antes del primer uso. Color: marrón."
+    },
+    {
+      "id": "MLA1003", "title": "Set matero completo: mate, bombilla, yerbera y azucarera", "seller_custom_field": "SET-MATERO",
+      "price": 42500, "currency_id": "ARS", "available_quantity": 0, "sold_quantity": 38, "status": "paused",
+      "condition": "new", "category_id": "MLA1913", "shipping": { "free_shipping": true },
+      "permalink": "https://articulo.mercadolibre.com.ar/MLA-1003-set-demo",
+      "description": "Set matero en bolso de lona: mate de vidrio forrado, bombilla, yerbera y azucarera de lata. Ideal para regalo."
+    },
+    {
+      "id": "MLA1004", "title": "Lámpara de escritorio LED recargable con 3 tonos de luz", "seller_custom_field": "LAMP-LED",
+      "price": 27800, "currency_id": "ARS", "available_quantity": 25, "sold_quantity": 210, "status": "active",
+      "condition": "new", "category_id": "MLA1582", "shipping": { "free_shipping": true },
+      "permalink": "https://articulo.mercadolibre.com.ar/MLA-1004-lampara-demo",
+      "description": "Lámpara LED recargable por USB-C, batería de 2000 mAh (hasta 6 horas). 3 tonos de luz (cálida, neutra, fría) y 5 niveles de intensidad. Brazo flexible. No incluye cargador de pared."
+    },
+    {
+      "id": "MLA1005", "title": "Mochila urbana impermeable 25 L para notebook 15.6\"", "seller_custom_field": "MOCH-25L",
+      "price": 54900, "currency_id": "ARS", "available_quantity": 7, "sold_quantity": 92, "status": "active",
+      "condition": "new", "category_id": "MLA26538", "shipping": { "free_shipping": true },
+      "permalink": "https://articulo.mercadolibre.com.ar/MLA-1005-mochila-demo",
+      "description": "Mochila de poliéster impermeable, 25 litros. Compartimento acolchado para notebook de hasta 15.6 pulgadas. Puerto USB externo (no incluye batería). Color: gris oscuro y negro."
+    },
+    {
+      "id": "MLA1006", "title": "Auriculares inalámbricos bluetooth con cancelación de ruido", "seller_custom_field": "AURI-BT",
+      "price": 69990, "currency_id": "ARS", "available_quantity": 3, "sold_quantity": 57, "status": "active",
+      "condition": "new", "category_id": "MLA3697", "shipping": { "free_shipping": true },
+      "permalink": "https://articulo.mercadolibre.com.ar/MLA-1006-auriculares-demo",
+      "description": "Auriculares over-ear bluetooth 5.3 con cancelación activa de ruido. Hasta 30 horas de batería. Micrófono para llamadas. Plegables, con estuche. Color: negro. Garantía de 12 meses."
+    }
+  ],
+  "preguntas": [
+    { "id": 5001, "item_id": "MLA1001", "status": "UNANSWERED", "date_created": "2026-11-29T21:14:00.000-03:00", "from": { "id": 70011 }, "text": "Hola! El termo viene en color negro? Y aguanta caliente toda la noche?", "answer": null },
+    { "id": 5002, "item_id": "MLA1006", "status": "UNANSWERED", "date_created": "2026-11-29T22:40:00.000-03:00", "from": { "id": 70012 }, "text": "Tienen garantía? Funcionan con iPhone?", "answer": null },
+    { "id": 5003, "item_id": "MLA1004", "status": "UNANSWERED", "date_created": "2026-11-30T08:05:00.000-03:00", "from": { "id": 70013 }, "text": "Viene con el cargador? Cuánto dura la batería?", "answer": null },
+    { "id": 5004, "item_id": "MLA1005", "status": "UNANSWERED", "date_created": "2026-11-30T09:12:00.000-03:00", "from": { "id": 70014 }, "text": "Me pasás tu whatsapp así te compro directo y me hacés precio?", "answer": null },
+    { "id": 5005, "item_id": "MLA1002", "status": "UNANSWERED", "date_created": "2026-11-30T09:30:00.000-03:00", "from": { "id": 70015 }, "text": "Hacen factura A? Cuánto tarda el envío a Córdoba capital?", "answer": null },
+    { "id": 4990, "item_id": "MLA1001", "status": "ANSWERED", "date_created": "2026-11-27T10:00:00.000-03:00", "from": { "id": 70001 }, "text": "Tiene pico cebador?", "answer": { "text": "¡Hola! Sí, tiene pico cebador antigoteo. ¡Saludos!", "date_created": "2026-11-27T10:20:00.000-03:00" } },
+    { "id": 4991, "item_id": "MLA1004", "status": "ANSWERED", "date_created": "2026-11-28T15:00:00.000-03:00", "from": { "id": 70002 }, "text": "Es USB-C?", "answer": { "text": "¡Hola! Sí, carga por USB-C. ¡Saludos!", "date_created": "2026-11-28T15:30:00.000-03:00" } }
+  ],
+  "ordenes": [
+    { "id": 2000011, "status": "paid", "date_created": "2026-11-30T07:50:00.000-03:00", "total_amount": 38999, "currency_id": "ARS", "buyer": { "id": 80021, "nickname": "COMPRADOR_A" }, "order_items": [ { "item": { "id": "MLA1001", "title": "Termo de acero inoxidable 1 L con pico cebador", "seller_custom_field": "TERMO-1L" }, "quantity": 1, "unit_price": 38999 } ], "shipping": { "status": "ready_to_ship" } },
+    { "id": 2000010, "status": "paid", "date_created": "2026-11-29T18:22:00.000-03:00", "total_amount": 55600, "currency_id": "ARS", "buyer": { "id": 80022, "nickname": "COMPRADOR_B" }, "order_items": [ { "item": { "id": "MLA1004", "title": "Lámpara de escritorio LED recargable con 3 tonos de luz", "seller_custom_field": "LAMP-LED" }, "quantity": 2, "unit_price": 27800 } ], "shipping": { "status": "shipped" } },
+    { "id": 2000009, "status": "paid", "date_created": "2026-11-28T12:10:00.000-03:00", "total_amount": 69990, "currency_id": "ARS", "buyer": { "id": 80023, "nickname": "COMPRADOR_C" }, "order_items": [ { "item": { "id": "MLA1006", "title": "Auriculares inalámbricos bluetooth con cancelación de ruido", "seller_custom_field": "AURI-BT" }, "quantity": 1, "unit_price": 69990 } ], "shipping": { "status": "shipped" } },
+    { "id": 2000008, "status": "cancelled", "date_created": "2026-11-27T20:45:00.000-03:00", "total_amount": 15999, "currency_id": "ARS", "buyer": { "id": 80024, "nickname": "COMPRADOR_D" }, "order_items": [ { "item": { "id": "MLA1002", "title": "Mate de calabaza forrado en cuero con bombilla", "seller_custom_field": "MATE-CUERO" }, "quantity": 1, "unit_price": 15999 } ], "shipping": { "status": "cancelled" } }
+  ],
+  "reclamos": [
+    { "id": 600001, "resource_id": 2000009, "type": "mediations", "status": "opened", "reason_id": "PNR", "date_created": "2026-11-30T08:40:00.000-03:00", "detalle": "El comprador indica que el producto no llegó. El envío figura como entregado." }
+  ]
+}
