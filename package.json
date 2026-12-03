@@ -19,7 +19,8 @@
     "navegador-leer": "tsx src/navegador/leer.ts",
     "eval-navegador": "tsx src/navegador/eval.ts",
     "navegador-instalar": "playwright install chromium",
-    "eval-navegador-escritura": "tsx src/navegador/eval-escritura.ts"
+    "eval-navegador-escritura": "tsx src/navegador/eval-escritura.ts",
+    "demo": "node demo/armar.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

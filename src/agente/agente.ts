@@ -29,10 +29,14 @@ export const TOOLS_PERMITIDAS = [
 // Pasos que todo turno tiene que cubrir, aunque no haya nada que proponer
 export const TOOLS_OBLIGATORIAS = ["preguntas_pendientes", "comparar_canales", "reclamos_abiertos"];
 
-/** Qué tools obligatorias no aparecen entre los pasos del turno (pasos = "nombre(args)"). */
-export function pasosFaltantes(pasos: string[]): string[] {
+/**
+ * Qué tools obligatorias no aparecen entre los pasos del turno (pasos = "nombre(args)").
+ * Solo se exigen las que EXISTEN en esta sesión: si ninguna fuente tiene reclamos, el MCP no
+ * registra reclamos_abiertos, y pedírsela al agente lo manda a buscar algo imposible.
+ */
+export function pasosFaltantes(pasos: string[], disponibles?: ReadonlySet<string>): string[] {
   const llamadas = new Set(pasos.map((p) => p.split("(")[0]));
-  return TOOLS_OBLIGATORIAS.filter((t) => !llamadas.has(t));
+  return TOOLS_OBLIGATORIAS.filter((t) => (!disponibles || disponibles.has(t)) && !llamadas.has(t));
 }
 
 /** Preguntas pendientes al empezar que no terminaron ni con respuesta propuesta (pendiente) ni derivadas al vendedor. */
@@ -115,12 +119,13 @@ export async function ejecutarTurno(env: Record<string, string>, rutaAlmacen: st
     const llamadas = (r: { newItems: any[] }) => r.newItems
       .filter((i: any) => i.type === "tool_call_item")
       .map((i: any) => `${i.rawItem?.name ?? "?"}(${(i.rawItem?.arguments ?? "").slice(0, 90)})`);
-    // Qué preguntas había al empezar (lo pide el código, no el modelo)
+    // Qué tools existen y qué preguntas había al empezar (lo consulta el código, no el modelo)
+    const toolsDisponibles = new Set((await servidor.listTools()).map((t) => t.name));
     const idsPreguntas = await preguntasAlEmpezar(servidor);
     let r = await run(agente, "Hacé el turno de atención de ahora.", { maxTurns: maxTurnos });
     pasos = llamadas(r);
     // Guardarraíl: la cobertura del turno la garantiza el código, no solo el prompt
-    const faltanPasos = pasosFaltantes(pasos);
+    const faltanPasos = pasosFaltantes(pasos, toolsDisponibles);
     const sinResolver = preguntasSinResolver(idsPreguntas, pendientesAhora(rutaAlmacen), r.finalOutput ?? null);
     if (faltanPasos.length || sinResolver.length) {
       reintento = [...faltanPasos, ...sinResolver.map((id) => `pregunta ${id}`)];

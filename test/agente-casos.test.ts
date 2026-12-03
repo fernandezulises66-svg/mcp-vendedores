@@ -83,6 +83,9 @@ test("detecta los pasos obligatorios que el agente se salteó (corrida 2 del 1/1
     'ver_producto({"fuente":"marketplace","id":"MLA1001"})', 'proponer_sincronizar_stock({"sku":"TERMO-1L"})'];
   assert.deepEqual(pasosFaltantes(corrida2), ["reclamos_abiertos"]);
   assert.deepEqual(pasosFaltantes([...corrida2, "reclamos_abiertos({})"]), []);
+  // Turno del 1/12 18:28 con panelweb + planilla: ninguna fuente tiene reclamos, así que no se exige
+  const sinReclamos = new Set(["preguntas_pendientes", "comparar_canales", "ver_producto"]);
+  assert.deepEqual(pasosFaltantes(corrida2, sinReclamos), []);
 });
 
 test("detecta preguntas que no quedaron ni propuestas ni derivadas (corrida 2 del 1/12: 5003 y 5004 perdidas)", async () => {

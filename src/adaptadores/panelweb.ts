@@ -51,8 +51,20 @@ export class AdaptadorPanelWeb implements Adaptador {
     "productos", "detalle_producto", "preguntas", "responder_preguntas", "editar_precio", "editar_stock",
   ]);
   private lector: Promise<Navegador> | null = null;
+  private cola: Promise<unknown> = Promise.resolve();   // una sola pestaña: las lecturas van de a una
 
   constructor(private readonly op: OpcionesWeb) {}
+
+  /**
+   * Abre una página del panel y corre un script de extracción, como UNA operación atómica.
+   * El agente puede pedir varias cosas a la vez (ej. tres fichas en paralelo): sin la cola,
+   * las navegaciones sobre la misma pestaña se pisan (net::ERR_ABORTED).
+   */
+  private leer<T>(ruta: string, script: string): Promise<T> {
+    const op = this.cola.then(async () => (await this.pagina(ruta)).evaluate(script) as Promise<T>);
+    this.cola = op.catch(() => {});   // un error no traba las lecturas siguientes
+    return op;
+  }
 
   /** Navegador de LECTURA, abierto una vez y reutilizado (con la sesión iniciada por el código). */
   private async pagina(ruta: string) {
@@ -73,7 +85,7 @@ export class AdaptadorPanelWeb implements Adaptador {
   }
 
   async listarProductos(): Promise<Producto[]> {
-    const filas = await (await this.pagina("/vendedores/publicaciones")).evaluate(EXTRAER_PUBLICACIONES) as any[];
+    const filas = await this.leer<any[]>("/vendedores/publicaciones", EXTRAER_PUBLICACIONES);
     return filas.map((f) => ({
       fuente: this.id, idExterno: f.id, sku: skuDe(f.mute), titulo: f.titulo, precio: pesos(f.precio), moneda: "ARS",
       stock: Number(f.stock), estado: /activa/i.test(f.estado) ? "activo" : "pausado",
@@ -81,21 +93,24 @@ export class AdaptadorPanelWeb implements Adaptador {
   }
 
   async obtenerProducto(id: string): Promise<Producto> {
-    const f = await (await this.pagina(`/vendedores/publicaciones/${id}`)).evaluate(EXTRAER_FICHA) as any;
+    return this.productoDeFicha(id, await this.leer<any>(`/vendedores/publicaciones/${id}`, EXTRAER_FICHA));
+  }
+
+  private productoDeFicha(id: string, f: any): Producto {
     return { fuente: this.id, idExterno: id, sku: skuDe(f.mute), titulo: f.titulo, precio: Number(f.precio), moneda: "ARS",
       stock: Number(f.stock), estado: /Activa/.test(f.mute) ? "activo" : "pausado" };
   }
 
   async detalleProducto(id: string): Promise<DetalleProducto> {
-    const f = await (await this.pagina(`/vendedores/publicaciones/${id}`)).evaluate(EXTRAER_FICHA) as any;
-    return { ...(await this.obtenerProducto(id)), descripcion: f.descripcion };
+    const f = await this.leer<any>(`/vendedores/publicaciones/${id}`, EXTRAER_FICHA);
+    return { ...this.productoDeFicha(id, f), descripcion: f.descripcion };
   }
 
   async listarPreguntas(filtro: { estado?: "pendiente" | "respondida" }): Promise<Pregunta[]> {
     const productos = await this.listarProductos();
     const deTitulo = (t: string) => productos.find((p) => p.titulo === t);
     const leer = async (respondidas: boolean) => {
-      const items = await (await this.pagina(`/vendedores/preguntas${respondidas ? "?estado=respondidas" : ""}`)).evaluate(EXTRAER_PREGUNTAS) as any[];
+      const items = await this.leer<any[]>(`/vendedores/preguntas${respondidas ? "?estado=respondidas" : ""}`, EXTRAER_PREGUNTAS);
       return items.map((q): Pregunta => {
         const corte = q.cabecera.lastIndexOf(" · ");
         const titulo = q.cabecera.slice(0, corte), prod = deTitulo(titulo);
@@ -110,7 +125,7 @@ export class AdaptadorPanelWeb implements Adaptador {
   }
 
   async obtenerPregunta(id: string): Promise<Pregunta> {
-    const q = await (await this.pagina(`/vendedores/preguntas/${id}`)).evaluate(EXTRAER_PREGUNTA) as any;
+    const q = await this.leer<any>(`/vendedores/preguntas/${id}`, EXTRAER_PREGUNTA);
     const prod = (await this.listarProductos()).find((p) => p.titulo === q.titulo);
     return { fuente: this.id, id, idProducto: prod?.idExterno ?? "", sku: prod?.sku ?? null, tituloProducto: q.titulo,
       texto: q.texto, fecha: fechaPanel(q.fecha), estado: q.respondida ? "respondida" : "pendiente",
