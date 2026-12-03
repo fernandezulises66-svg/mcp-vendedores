@@ -132,7 +132,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="hands">
     <div class="hand" style="--c:var(--blue)"><h3>The agent proposes</h3><p>Reads buyer questions, compares stock and prices across channels, drafts answers and stock syncs. It has no tool to approve anything.</p></div>
     <div class="hand" style="--c:var(--amber)"><h3>The seller approves</h3><p>Each proposal waits in a local panel. The seller approves, edits or rejects it. Approval lives outside the model's reach.</p></div>
-    <div class="hand" style="--c:var(--green)"><h3>Code executes and verifies</h3><p>Checks the value hasn't changed since the proposal, writes through the channel's API or a guarded browser, then reads it back.</p></div>
+    <div class="hand" style="--c:var(--green)"><h3>Code executes and verifies</h3><p>Checks the value hasn't changed since the proposal, then writes. Through an API, the call must return without error; through the guarded browser, code then reads the panel back to confirm the change.</p></div>
   </div>
 </div></header>
 
@@ -247,7 +247,7 @@ footer{color:var(--mute);font-size:14px}
       <text x="628" y="74" font-weight="800">Support agent</text><text x="628" y="96" font-size="13" fill="var(--mute)">OpenAI Agents SDK</text><text x="628" y="114" font-size="13" fill="var(--mute)">+ coverage guard</text>
       <text x="628" y="256" font-weight="800">Proposal store</text><text x="628" y="278" font-size="13" fill="var(--mute)">SQLite · audit log</text><text x="628" y="296" font-size="13" fill="var(--mute)">48 h expiry</text>
       <text x="888" y="256" font-weight="800">Approval panel</text><text x="888" y="278" font-size="13" fill="var(--mute)">local · token + origin check</text><text x="888" y="296" font-size="13" fill="var(--mute)">approve / edit / reject</text>
-      <text x="628" y="370" font-weight="800">Executor</text><text x="628" y="392" font-size="13" fill="var(--mute)">re-checks current value → writes via API or guarded browser → reads back</text>
+      <text x="628" y="366" font-weight="800">Executor</text><text x="628" y="384" font-size="13" fill="var(--mute)">re-checks current value on every channel → writes</text><text x="628" y="401" font-size="13" fill="var(--mute)">API: call must not error · browser: code reads the panel back</text>
     </g>
   </svg>
 </div></section>

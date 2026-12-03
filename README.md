@@ -69,6 +69,8 @@ Inspector visual: `npm run build` y después `npm run inspector`.
 
 Cómo se traduce: cada **variante** es un producto del modelo común (el SKU, el precio y el stock viven en la variante), con id `idProducto:idVariante`. Una variante sin control de stock (stock infinito) no se compara ni se sincroniza: `comparar_canales` la informa en `stock_sin_control_en` y activar el control queda a decisión del vendedor. Tiendanube no tiene preguntas tipo marketplace, así que no declara esa capacidad. Ante el límite de la API (2 solicitudes/s) el adaptador espera y reintenta.
 
+**Prueba contra una tienda real:** la integración se verificó contra una tienda demo real de Tiendanube. Una actualización de stock, aprobada previamente por el vendedor en el panel, se ejecutó con éxito a través de la API. Es una tienda de demostración: no es un uso en producción ni con clientes reales.
+
 ### Propuestas y panel
 
 ```bash
